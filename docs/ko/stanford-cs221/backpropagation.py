@@ -49,49 +49,49 @@ def einops_review():
     text("먼저 벡터 연산을 살펴봅니다.")
     x = np.array([0, 1, 10])  # @inspect x
 
-    # Identity: y[i] += x[i] for all i
+    # 항등: 모든 i에 대해 y[i] += x[i]
     y = einsum(x, "i -> i")  # @inspect y
 
-    # Sum: y += x[i] for all i
+    # 합: 모든 i에 대해 y += x[i]
     y = einsum(x, "i ->")  # @inspect y
 
-    # Elementwise product: y[i] += x[i] * x[i] for all i
+    # 원소별 곱: 모든 i에 대해 y[i] += x[i] * x[i]
     y = einsum(x, x, "i, i -> i")  # @inspect y
 
-    # Dot product: y += x[i] * x[i] for all i
+    # 내적: 모든 i에 대해 y += x[i] * x[i]
     y = einsum(x, x, "i, i ->")  # @inspect y
 
-    # Outer product: y[i][j] += x[i] * x[j] for all i, j
+    # 외적: 모든 i, j에 대해 y[i][j] += x[i] * x[j]
     y = einsum(x, x, "i, j -> i j")  # @inspect y
 
-    # Triple elementwise product: y[i] = x[i] * x[i] * x[i] for all i
+    # 세 벡터의 원소별 곱: 모든 i에 대해 y[i] = x[i] * x[i] * x[i]
     y = einsum(x, x, x, "i, i, i -> i")  # @inspect y
 
-    # Triple outer product: y[i][j][k] += x[i] * x[j] * x[k] for all i, j, k
+    # 세 벡터의 외적: 모든 i, j, k에 대해 y[i][j][k] += x[i] * x[j] * x[k]
     y = einsum(x, x, x, "i, j, k -> i j k")  # @inspect y
 
     text("이어서 행렬 연산을 살펴봅니다.")  # @clear y
     m = np.array([[0, 1, 2], [1, 10, 0]])  # @inspect m
 
-    # Sum of all entries: y += m[i][j] for all i, j
+    # 모든 원소의 합: 모든 i, j에 대해 y += m[i][j]
     y = einsum(m, "i j ->")  # @inspect y
 
-    # Row sums: y[i] += m[i][j] for all i, j
+    # 행별 합: 모든 i, j에 대해 y[i] += m[i][j]
     y = einsum(m, "i j -> i")  # @inspect y
 
-    # Column sums: y[j] += m[i][j] for all i, j
+    # 열별 합: 모든 i, j에 대해 y[j] += m[i][j]
     y = einsum(m, "i j -> j")  # @inspect y
 
-    # Transpose: y[j][i] += m[i][j] for all i, j
+    # 전치: 모든 i, j에 대해 y[j][i] += m[i][j]
     y = einsum(m, "i j -> j i")  # @inspect y
 
-    # Matrix vector product: y[i] += m[i][j] * x[j] for all i, j
+    # 행렬-벡터 곱: 모든 i, j에 대해 y[i] += m[i][j] * x[j]
     y = einsum(m, x, "i j, j -> i")  # @inspect y
 
-    # Matrix-matrix product m m^T: y[i][j] += m[i][k] * m[j][k] for all i, j, k
+    # 행렬-행렬 곱 m m^T: 모든 i, j, k에 대해 y[i][j] += m[i][k] * m[j][k]
     y = einsum(m, m, "i k, j k -> i j")  # @inspect y
 
-    # Matrix-matrix product m^T m: y[i][j] += m[k][i] * m[k][j] for all i, j, k
+    # 행렬-행렬 곱 m^T m: 모든 i, j, k에 대해 y[i][j] += m[k][i] * m[k][j]
     y = einsum(m, m, "k i, k j -> i j")  # @inspect y
 
     text("einsum의 입력과 출력을 다음과 같이 정합니다.")
@@ -108,15 +108,15 @@ def motivation():
     text("선형 회귀를 예로 살펴봅시다.")
     text("여기서는 기계학습 알고리즘보다 각 단계에서 텐서의 모양과 값이 어떻게 변하는지 살펴봅니다.")
 
-    x = np.array([[1, 2, 0], [0, -1, 1]])  # n x d matrix @inspect x
-    y = np.array([0, 3])  # n vector of targets @inspect y
-    w = np.array([1, 0, 1])  # d vector of weights @inspect w
+    x = np.array([[1, 2, 0], [0, -1, 1]])  # n x d 행렬 @inspect x
+    y = np.array([0, 3])  # 목표값을 담은 n차원 벡터 @inspect y
+    w = np.array([1, 0, 1])  # 가중치를 담은 d차원 벡터 @inspect w
 
     text("기존 텐서에 여러 연산을 적용해 새로운 텐서를 만들 수 있습니다.")
-    predictions = x @ w   # multiplication -> n vector of predictions @inspect predictions
-    residuals = predictions - y   # elementwise subtraction -> n vector of residuals @inspect residuals
-    losses = residuals ** 2  # elementwise power @inspect losses
-    total_loss = np.sum(losses)  # sum all elements @inspect total_loss
+    predictions = x @ w   # 곱셈 -> 예측값을 담은 n차원 벡터 @inspect predictions
+    residuals = predictions - y   # 원소별 뺄셈 -> 잔차를 담은 n차원 벡터 @inspect residuals
+    losses = residuals ** 2  # 원소별 거듭제곱 @inspect losses
+    total_loss = np.sum(losses)  # 모든 원소의 합 @inspect total_loss
 
     text("벡터를 입력받아 스칼라를 반환하는 **목적 함수**를 정의합니다.") # @clear predictions residuals losses total_loss w
     def objective(w: np.ndarray) -> float:
@@ -265,7 +265,7 @@ def computation_graphs_example():
 
     text("다변수 미적분의 연쇄 법칙을 적용합니다.")
     image("images/chain_rule.png", width=400)
-    link("https://stanford-cs221.github.io/autumn2023/modules/module.html#include=machine-learning%2Fbackpropagation.js&mode=print6pp", title="Reference: Autumn 2023 slides")
+    link("https://stanford-cs221.github.io/autumn2023/modules/module.html#include=machine-learning%2Fbackpropagation.js&mode=print6pp", title="참고: 2023년 가을 학기 슬라이드")
 
     text("dy/dx1을 계산해 봅시다.")
     y.grad = np.ones_like(y.value)  # @inspect y
@@ -306,12 +306,12 @@ def computation_graphs_general():
 
 class Node:
     """
-    A node in the computation graph, which represents some computation of its dependencies.
-    Each node has the following:
-    - name (just for displaying)
-    - dependencies (the nodes that this node depends on)
-    - value (computed during the forward pass)
-    - grad (computed during the backward pass)
+    계산 그래프의 노드입니다. 의존하는 노드들의 값에 적용할 계산을 나타냅니다.
+    각 노드에는 다음 항목이 있습니다.
+    - name (표시용 이름)
+    - dependencies (이 노드가 의존하는 노드들)
+    - value (순전파에서 계산하는 값)
+    - grad (역전파에서 계산하는 기울기)
     """
     def __init__(self, name: str, *dependencies):
         self.name = name
@@ -338,7 +338,7 @@ class Node:
 
     def get_graphviz(self) -> Digraph:
         """
-        Return a graph image of the computation graph.
+        계산 그래프를 그린 이미지를 반환합니다.
         """
         dot = Digraph()
         visited = set()
@@ -355,22 +355,22 @@ class Node:
 
     
 class Input(Node):
-    """Represents an input (leaf node) in the computation graph."""
+    """계산 그래프의 입력(잎 노드)을 나타냅니다."""
     def __init__(self, name: str, value: float):
         super().__init__(name)
         self.value = value
 
     def forward(self):
-        # Value is already set
+        # 값이 이미 정해져 있음
         pass
     
     def backward(self):
-        # No dependencies
+        # 의존하는 노드가 없음
         pass
 
 
 class Add(Node):
-    """Add the dependencies."""
+    """의존하는 두 노드의 값을 더합니다."""
     def forward(self):  # @inspect self
         x, y = self.dependencies  # @inspect x.value y.value
         self.value = x.value + y.value  # @inspect self
@@ -382,7 +382,7 @@ class Add(Node):
 
 
 class Subtract(Node):
-    """Add the dependencies."""
+    """의존하는 첫 번째 노드의 값에서 두 번째 노드의 값을 뺍니다."""
     def forward(self):  # @inspect self
         x, y = self.dependencies  # @inspect x.value y.value
         self.value = x.value - y.value  # @inspect self
@@ -394,7 +394,7 @@ class Subtract(Node):
 
 
 class Multiply(Node):
-    """Multiply the two dependencies."""
+    """의존하는 두 노드의 값을 곱합니다."""
     def forward(self):
         x, y = self.dependencies  # @inspect x.value y.value
         self.value = x.value @ y.value  # @inspect self.value
@@ -406,7 +406,7 @@ class Multiply(Node):
 
 
 class DotProduct(Node):
-    """Multiply the two dependencies."""
+    """의존하는 두 노드의 값을 내적합니다."""
     def forward(self):
         x, y = self.dependencies  # @inspect x.value y.value
         self.value = x.value @ y.value  # @inspect self.value
@@ -418,7 +418,7 @@ class DotProduct(Node):
 
 
 class Squared(Node):
-    """Raise the first dependency to the power of the second dependency."""
+    """의존하는 노드의 값을 제곱합니다."""
     def forward(self):
         x, = self.dependencies  # @inspect x.value
         self.value = x.value ** 2  # @inspect self.value
@@ -430,8 +430,8 @@ class Squared(Node):
 
 def topological_sort(node: Node) -> list[Node]:
     """
-    Return node, the dependencies of node, their dependencies, etc. in topological order.
-    where a node follows its dependencies.
+    node와 node가 의존하는 노드, 다시 그 노드들이 의존하는 노드 등을 모두 위상 정렬 순서로 반환합니다.
+    각 노드는 자신이 의존하는 노드보다 뒤에 옵니다.
     """
     visited: set[int] = set()
     result: list[Node] = []
@@ -449,21 +449,21 @@ def topological_sort(node: Node) -> list[Node]:
 
 
 def backpropagation(root: Node):
-    # Gather all the recursive dependencies of root in order for traversal.
+    # root가 직간접적으로 의존하는 모든 노드를 순회할 순서대로 모음
     nodes = topological_sort(root)  # @stepover
     order = [node.name for node in nodes]  # @inspect order @stepover
 
-    # Forward pass
+    # 순전파
     for node in nodes:  # @inspect node.name
         node.forward()  # @inspect root
 
-    # Initialize all gradients to 0
+    # 모든 기울기를 0으로 초기화
     for node in nodes:  # @inspect node.name
         node.grad = np.zeros_like(node.value)  # @inspect root @stepover
-    # ...except root
+    # ...단, root는 1로 설정
     root.grad = np.ones_like(root.value)  # @inspect root
 
-    # Backward pass
+    # 역전파
     for node in reversed(nodes):  # @inspect node.name
         node.backward()  # @inspect root
 

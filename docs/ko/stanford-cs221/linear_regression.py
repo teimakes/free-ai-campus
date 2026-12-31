@@ -37,10 +37,10 @@ def prediction_task():
         return y
 
     text("입력 `x`를 예측기에 넣으면 출력 `y`를 얻습니다.")
-    x1 = 1.0  # Input  @inspect x1
-    y1 = fixed_f(x1)  # Output  @inspect y1
-    x2 = 2.0  # Input  @inspect x2  @clear x1 y1
-    y2 = fixed_f(x2)  # Output  @inspect y2
+    x1 = 1.0  # 입력  @inspect x1
+    y1 = fixed_f(x1)  # 출력  @inspect y1
+    x2 = 2.0  # 입력  @inspect x2  @clear x1 y1
+    y2 = fixed_f(x2)  # 출력  @inspect y2
 
     text("여러 입력값에서 예측값을 계산하여 그래프로 나타낼 수 있습니다.") # @clear x2 y2
     values = [{"x": x, "y": fixed_f(x)} for x in np.linspace(0.0, 5.0, 30)]  # @stepover @inspect values
@@ -93,7 +93,7 @@ def hypothesis_class():
 
     text("매개변수 값이 주어지면 다음과 같이 예측기를 정의합니다.")
     def f(params: Parameters1D, x: float) -> float:  # @inspect params x
-        """Applies the linear predictor given by `params` to input `x`."""
+        """`params`로 정한 선형 예측기를 입력 `x`에 적용합니다."""
         y = params.weight * x + params.bias  # @inspect y
         return y
 
@@ -114,7 +114,7 @@ def hypothesis_class():
 
     text("일반적으로 모델의 매개변수는 여러 텐서로 구성됩니다.")
     text("다음은 DeepSeek-V3 모델의 매개변수입니다."), link("https://arxiv.org/abs/2412.19437")
-    link("https://huggingface.co/deepseek-ai/DeepSeek-V3?show_file_info=model.safetensors.index.json", title="DeepSeek-V3 on Hugging Face")
+    link("https://huggingface.co/deepseek-ai/DeepSeek-V3?show_file_info=model.safetensors.index.json", title="Hugging Face의 DeepSeek-V3")
 
 
 @dataclass(frozen=True)
@@ -149,37 +149,37 @@ def loss_function():
     
 
 def f(params: Parameters1D, x: float) -> float:  # @inspect params x
-    """Applies the linear predictor given by `params` to input `x`."""
+    """`params`로 정한 선형 예측기를 입력 `x`에 적용합니다."""
     y = params.weight * x + params.bias  # @inspect y
     return y
 
 
 def compute_loss(params: Parameters1D, example: Example1D) -> float:  # @inspect params example
-    """Computes the loss of the linear predictor given by `params` on example `example`."""
+    """`params`로 정한 선형 예측기의 표본 `example`에 대한 손실을 계산합니다."""
     residual = f(params, example.input) - example.output  # @inspect residual
     loss = residual ** 2  # @inspect loss
     return loss
 
 
 def compute_grad_loss(params: Parameters1D, example: Example1D) -> np.ndarray:
-    """Computes the gradient of the loss of the linear predictor given by `params` on `example`."""
+    """`params`로 정한 선형 예측기의 `example`에 대한 손실의 기울기를 계산합니다."""
     residual = (params.weight * example.input + params.bias) - example.output  # @inspect residual
     loss = residual ** 2  # @inspect loss
-    # grad[0] = d loss / d weight
-    # grad[1] = d loss / d bias
+    # grad[0] = 손실을 weight로 편미분한 값
+    # grad[1] = 손실을 bias로 편미분한 값
     grad = 2 * residual * np.array([example.input, 1])  # @inspect grad
     return grad
 
 
 def compute_train_loss(params: Parameters1D, training_data: list[Example1D]) -> float:  # @inspect params training_data
-    """Computes the training loss of the linear predictor given by `params` on the `training_data`."""
+    """`params`로 정한 선형 예측기의 `training_data`에 대한 학습 손실을 계산합니다."""
     losses = [compute_loss(params, example) for example in training_data]  # @inspect losses @stepover
     train_loss = np.mean(losses)  # @inspect train_loss
     return train_loss
 
 
 def compute_gradient_train_loss(params: Parameters1D, training_data: list[Example1D]) -> np.ndarray:  # @inspect params training_data
-    """Computes the gradient of the training loss of the linear predictor given by `params` on the `training_data`."""
+    """`params`로 정한 선형 예측기의 `training_data`에 대한 학습 손실의 기울기를 계산합니다."""
     grads = [compute_grad_loss(params, example) for example in training_data]  # @inspect grads  @stepover
     grad = np.mean(grads, axis=0)  # @inspect grad
     return grad

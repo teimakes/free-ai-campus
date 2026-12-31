@@ -3,7 +3,7 @@ from util import article_link
 
 
 def main():
-    link("https://stanford-cs221.github.io/autumn2023/modules/module.html#include=general%2Fhistory.js&slideId=turing&level=0&mode=print6pp", title="Slides from Autumn 2023")
+    link("https://stanford-cs221.github.io/autumn2023/modules/module.html#include=general%2Fhistory.js&slideId=turing&level=0&mode=print6pp", title="2023년 가을 학기 슬라이드")
 
     turing_test()
 

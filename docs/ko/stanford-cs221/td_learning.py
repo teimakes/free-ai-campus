@@ -71,7 +71,7 @@ def td_learning_motivation():
     
 
 def td_learning():
-    link("https://stanford-cs221.github.io/autumn2023/modules/module.html#include=games%2Ftd-learning.js&mode=print6pp", title="[Autumn 2023 lecture]")
+    link("https://stanford-cs221.github.io/autumn2023/modules/module.html#include=games%2Ftd-learning.js&mode=print6pp", title="[2023년 가을 학기 강의]")
 
     text("TD 학습은 V_π를, SARSA는 Q_π를 추정한다는 점에서 대응합니다.")
 
@@ -94,7 +94,7 @@ def td_learning():
     set_random_seed(1)
     mdp = FlakyTramMDP(num_locs=6, failure_prob=0.1)
     policy = partial(walk_tram_policy, 6)
-    # Note that TDLearning needs knowledge of the MDP to compute the policy (for policy improvement)
+    # TDLearning은 정책을 계산할 때(정책 개선) MDP에 관한 지식이 필요함
     rl = TDLearning(mdp=mdp, exploration_policy=policy, epsilon=0.2, discount=1, learning_rate=0.1)  # @stepover
     rl.get_action(state=1)
     rl.incorporate_feedback(state=1, action="walk", reward=-1, next_state=2, is_end=False)
@@ -110,7 +110,7 @@ def td_learning():
 
 
 class TDLearning(RLAlgorithm):
-    """Implements the TD learning algorithm."""
+    """TD 학습 알고리즘을 구현합니다."""
     def __init__(self, mdp: MDP, exploration_policy: Policy, epsilon: float, discount: float, learning_rate: float):
         self.mdp = mdp
         self.exploration_policy = exploration_policy
@@ -120,34 +120,34 @@ class TDLearning(RLAlgorithm):
         self.V = defaultdict(float)
 
     def get_action(self, state: Any) -> Any:
-        """Use MDP to compute Q_π(s, a) from V_π(s)."""
+        """MDP를 사용해 V_π(s)에서 Q_π(s, a)를 계산합니다."""
         if np.random.random() < self.epsilon:
             return self.exploration_policy(state)
         else:
             return self.pi(state)
 
     def pi(self, state: Any) -> Any:
-        """Return the policy corresponding to the current V_π(s)."""
-        # Compute Q-value for each action
-        # Note this is the only place where we use knowledge of the MDP
-        q_values = {}  # action -> Q-value  @inspect q_values
+        """현재 V_π(s)에 대응하는 정책이 선택하는 행동을 반환합니다."""
+        # 각 행동의 Q값을 계산
+        # MDP에 관한 지식을 사용하는 곳은 여기뿐임
+        q_values = {}  # 행동 -> Q값  @inspect q_values
         for action, successors in get_action_successors(self.mdp, state).items():
             q_values[action] = sum(succ.prob * (succ.reward + self.discount * self.V[succ.state]) for succ in successors)  # @inspect q_values
 
-        # Take the action with the highest Q-value
+        # Q값이 가장 큰 행동을 선택
         action = max(q_values.keys(), key=lambda action: q_values[action])  # @inspect action
 
         return action
 
     def incorporate_feedback(self, state: Any, action: Any, reward: Any, next_state: Any, is_end: bool) -> None:
-        """Update V_π(s) based on the feedback (s, a, r, s')."""
-        # Predicted
+        """피드백 (s, a, r, s')을 바탕으로 V_π(s)를 갱신합니다."""
+        # 예측값
         predicted = self.V[state]  # @inspect predicted
 
-        # Target
+        # 목표값
         target = reward + self.discount * self.V[next_state]  # @inspect target
 
-        # Update
+        # 갱신
         self.V[state] += self.learning_rate * (target - predicted)  # @inspect self.V
 
 

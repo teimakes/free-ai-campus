@@ -4,7 +4,7 @@ from sympy import symbols
 def main():
     text("지금까지는 두 사람이 번갈아 행동하는 게임을 다뤘습니다.")
     text("이번에는 두 사람이 동시에 행동하는 게임을 봅니다.")
-    link("https://stanford-cs221.github.io/autumn2023/modules/module.html#include=games/simultaneous-games.js&mode=print6pp", title="[Autumn 2023 lecture]")
+    link("https://stanford-cs221.github.io/autumn2023/modules/module.html#include=games/simultaneous-games.js&mode=print6pp", title="[2023년 가을 학기 강의]")
 
     text("예를 들어 가위바위보가 있습니다.")
     image("images/rock-paper-scissors.jpg", width=200)
@@ -30,8 +30,8 @@ def main():
 
 def zero_sum_games():
     text("먼저 두 사람이 동시에 행동하는 제로섬 게임을 살펴봅니다.")
-    zero_sum_games_definitions()  # Problem
-    minimax_theorem()             # Solution
+    zero_sum_games_definitions()  # 문제
+    minimax_theorem()             # 해법
 
 def zero_sum_games_definitions():
     text("다음 게임을 예로 들어 봅시다.")
@@ -70,7 +70,7 @@ def zero_sum_games_definitions():
 
 
 def evaluate_game(V, policy_a, policy_b):  # @inspect V policy_a policy_b
-    """Computed expected utility of the game."""
+    """게임의 기대 효용을 계산합니다."""
     value = 0
     for a, prob_a in policy_a.items():
         for b, prob_b in policy_b.items():
@@ -141,14 +141,14 @@ def minimax_theorem():
 
 
 def non_zero_sum_games():
-    non_zero_sum_games_definitions()  # Problem
-    nash_equilibria()                 # Solution
+    non_zero_sum_games_definitions()  # 문제
+    nash_equilibria()                 # 해법
 
 
 def non_zero_sum_games_definitions():
     text("지금까지는 A와 B의 효용을 더하면 0인 제로섬 게임이었습니다.")
     text("이제 각자의 효용을 독립적으로 정할 수 있는 비제로섬 게임을 봅니다.")
-    link("https://stanford-cs221.github.io/autumn2023/modules/module.html#include=games%2Fnon-zero-sum-games.js&mode=print6pp", title="[Autumn 2023 lecture]")
+    link("https://stanford-cs221.github.io/autumn2023/modules/module.html#include=games%2Fnon-zero-sum-games.js&mode=print6pp", title="[2023년 가을 학기 강의]")
 
     text("참가자들의 효용이 어떤 관계인지 비교합니다.")
     text("- 두 사람의 제로섬 경쟁에서는 선형계획법이나 게임 트리 탐색으로 미니맥스 해를 구합니다.")

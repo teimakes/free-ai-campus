@@ -67,19 +67,19 @@ def creating_tensors():
 
     text("규칙이 있는 텐서는 전용 함수로 만듭니다.")
 
-    # Create a 2x3 array of zeros
+    # 0으로 채운 2x3 배열 생성
     x = np.zeros((2, 3))  # @inspect x
 
-    # Create a 2x3 array of ones
+    # 1로 채운 2x3 배열 생성
     x = np.ones((2, 3))  # @inspect x
 
-    # Create a 2x3 array filled with random numbers from a normal distribution
+    # 정규분포에서 뽑은 난수로 채운 2x3 배열 생성
     x = np.random.randn(2, 3)  # @inspect x
 
-    # Create a 3x3 identity matrix
+    # 3x3 단위행렬 생성
     x = np.eye(3)  # @inspect x
 
-    # Create a matrix where the diagonal is a vector
+    # 주어진 벡터를 대각 원소로 갖는 행렬 생성
     x = np.diag([1, 2, 3])  # @inspect x
 
     text("디스크에서 텐서를 읽거나 디스크에 저장할 수도 있습니다.")
@@ -90,48 +90,48 @@ def creating_tensors():
 def tensor_examples():
     text("다음은 기계학습에서 자주 쓰는 텐서의 모양입니다.")
 
-    # A D-dimensional data point
-    D = 2  # Number of dimensions
+    # D차원 데이터 포인트 하나
+    D = 2  # 차원 수
     x = np.ones(D)  # @inspect x
     text("여기서 `np.ones`를 사용한 이유는 원하는 모양의 텐서를 쉽게 만들기 위해서입니다.")
 
     text("여러 표본을 한 번에 처리하도록 배치로 묶을 수 있습니다.")  # @clear x
-    N = 3  # Number of examples
-    # A dataset of N examples, each D-dimensional point
+    N = 3  # 표본 수
+    # 표본 N개로 이루어진 데이터셋, 각 표본은 D차원 데이터 포인트
     x = np.ones((N, D))  # @inspect x
 
     text("언어 모델링에서 각 표본은 일정한 길이의 시퀀스입니다. 아래 축을 확인하세요.")  # @clear x
-    L = 4  # Length of sequence
-    # A dataset of N examples, each length L, each position is D-dimensional
+    L = 4  # 시퀀스 길이
+    # 표본 N개로 이루어진 데이터셋, 각 표본의 길이는 L이고 각 위치는 D차원
     x = np.ones((N, L, D))  # @inspect x
 
     text("이미지 처리에서는 다음과 같이 축을 정합니다.")  # @clear x
-    H = 2  # A height
-    W = 2  # A width
-    C = 3  # A number of channels (red, green, blue)
+    H = 2  # 높이
+    W = 2  # 너비
+    C = 3  # 채널 수(빨강, 초록, 파랑)
     x = np.ones((N, H, W, C))
 
     text("신경망의 가중치 행렬은 다음 두 차원 사이의 변환을 나타냅니다.")  # @clear x
-    Din = 3  # ...a Din-dimensional input
-    Dout = 2  # ...to a Dout-dimensional output
+    Din = 3  # ...Din차원 입력에서
+    Dout = 2  # ...Dout차원 출력으로
     w = np.ones((Din, Dout))  # @inspect w
 
     text("일반적으로 신경망의 매개변수는 여러 텐서로 이루어집니다.")
     text("DeepSeek-V3 모델의 매개변수를 예로 살펴보세요."), link("https://arxiv.org/abs/2412.19437")
-    link("https://huggingface.co/deepseek-ai/DeepSeek-V3?show_file_info=model.safetensors.index.json", title="DeepSeek-V3 on Hugging Face")
+    link("https://huggingface.co/deepseek-ai/DeepSeek-V3?show_file_info=model.safetensors.index.json", title="Hugging Face의 DeepSeek-V3")
 
 
 def viewing_tensors():
     text("텐서에서 인덱스나 슬라이스로 일부를 꺼낼 수 있습니다.")
     x = np.random.randn(2, 3)  # @inspect x
 
-    # Get row 0
+    # 0번 행 가져오기
     y = x[0]  # @inspect y
 
-    # Get column 1
+    # 1번 열 가져오기
     y = x[:, 1]  # @inspect y
 
-    # Transpose the matrix
+    # 행렬 전치
     y = x.transpose(1, 0)  # @inspect y
 
     text("아래 연산들은 텐서 데이터를 복사하지 않습니다.")
@@ -200,7 +200,7 @@ def efficiency():
     text("이제 같은 계산을 NumPy로 수행하세요.")
     numpy_time = timeit.timeit(lambda: x @ w, number=1)  # @inspect fast_time @stepover
 
-    # How much faster is NumPy than Python?
+    # NumPy는 Python보다 몇 배 빠를까?
     speedup = python_time / numpy_time  # @inspect speedup
 
     text("행렬이 크면 GPU에서 행렬 곱을 더 빠르게 수행할 수 있습니다.")
@@ -210,7 +210,7 @@ def einops():
 
     text("einops는 각 축에 이름을 붙여 텐서를 조작하는 라이브러리입니다.")
     text("아인슈타인의 합산 표기법(1916)에서 아이디어를 얻었습니다.")
-    link(title="[Einops tutorial]", url="https://einops.rocks/1-einops-basics/")
+    link(title="[Einops 튜토리얼]", url="https://einops.rocks/1-einops-basics/")
 
     einops_einsum()
     einops_reduce()
@@ -231,10 +231,10 @@ def einops_einsum():
     x = torch.ones(3, 4)  # seq1 hidden @inspect x
     y = torch.ones(4, 3)  # hidden seq2 @inspect y
 
-    # Old way
+    # 기존 방식
     z = x @ y   # seq1 seq2  @inspect z
 
-    # New (einops) way
+    # 새로운 방식(einops)
     z = einsum(x, y, "seq1 hidden, hidden seq2 -> seq1 seq2")  # @inspect z
 
     text("축의 수가 더 많은 예를 살펴봅시다.")  # @clear x y z
@@ -242,10 +242,10 @@ def einops_einsum():
     x = torch.ones(2, 3, 4)  # batch seq1 hidden @inspect x
     y = torch.ones(2, 3, 4)  # batch seq2 hidden @inspect y
 
-    # Old way
+    # 기존 방식
     z = x @ y.transpose(-2, -1)  # batch seq1 seq2  @inspect z
 
-    # New (einops) way
+    # 새로운 방식(einops)
     z = einsum(x, y, "batch seq1 hidden, batch seq2 hidden -> batch seq1 seq2")  # @inspect z
     text("출력에 이름을 남기지 않은 축에 대해서는 합을 구합니다.")
 
@@ -257,10 +257,10 @@ def einops_reduce():
     text("하나의 텐서에서 지정한 축에 대해 합, 평균, 최댓값, 최솟값 등을 구할 수 있습니다.")
     x = torch.ones(2, 3, 4)  # batch seq hidden @inspect x
 
-    # Old way
+    # 기존 방식
     y = x.sum(dim=-1)  # @inspect y
 
-    # New (einops) way
+    # 새로운 방식(einops)
     y = reduce(x, "... hidden -> ...", "sum")  # @inspect y
 
 
